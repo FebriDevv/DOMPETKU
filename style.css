@@ -1,0 +1,579 @@
+/* ==========================================================================
+   ### 1. ULTRA LUXURY CYBERPUNK VARIABLES & THEME ENGINE ###
+   ========================================================================== */
+:root {
+    --bg-app: #05070f;
+    --bg-card: rgba(11, 17, 34, 0.45);
+    --bg-card-hover: rgba(18, 26, 50, 0.65);
+    --bg-input: rgba(3, 5, 12, 0.6);
+    --border-glass: rgba(255, 255, 255, 0.05);
+    --border-glass-active: rgba(99, 102, 241, 0.35);
+    
+    /* Typography Colors */
+    --text-main: #f8fafc;
+    --text-muted: #64748b;
+    --text-link: #818cf8;
+    
+    /* Premium Royal Colors & Futuristic Glow Gradients */
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ca8a04 100%);
+    --primary-glow: rgba(99, 102, 241, 0.3);
+    
+    --success: #10b981;
+    --success-gradient: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    --success-glow: rgba(16, 185, 129, 0.25);
+    
+    --danger: #f43f5e;
+    --danger-gradient: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+    --danger-glow: rgba(244, 63, 94, 0.3);
+    
+    --warning: #eab308;
+    --warning-gradient: linear-gradient(135deg, #ca8a04 0%, #eab308 100%);
+    
+    /* Structure tokens */
+    --sidebar-width: 285px;
+    --blur-strength: 30px;
+    
+    /* Native Apple Fluid Core Animation Curve */
+    --ios-transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    --bounce-transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.light-theme {
+    --bg-app: #f4f6fa;
+    --bg-card: rgba(255, 255, 255, 0.75);
+    --bg-card-hover: rgba(255, 255, 255, 0.95);
+    --bg-input: rgba(241, 245, 249, 0.9);
+    --border-glass: rgba(15, 23, 42, 0.06);
+    --border-glass-active: rgba(79, 70, 229, 0.3);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --primary: #4f46e5;
+    --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+    --primary-glow: rgba(79, 70, 229, 0.15);
+}
+
+/* ==========================================================================
+   ### 2. CORE RESET, FIXES, & FUTURISTIC SCROLLBARS ###
+   ========================================================================== */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s ease;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Modifikasi Total Scrollbar Polos Menjadi Neon Cyber Sleek */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(5, 7, 15, 0.5); }
+::-webkit-scrollbar-thumb { 
+    background: rgba(255, 255, 255, 0.08); 
+    border-radius: 20px; 
+    border: 2px solid transparent; 
+    background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { 
+    background: var(--primary-gradient); 
+    border-radius: 20px;
+}
+
+.d-none { display: none !important; }
+
+/* ==========================================================================
+   ### 3. PREMIUM GLASSMORPHISM ARCHITECTURE ###
+   ========================================================================== */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(var(--blur-strength)); 
+    -webkit-backdrop-filter: blur(var(--blur-strength));
+    border: 1px solid var(--border-glass);
+    border-radius: 24px; padding: 2.25rem;
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+    position: relative; overflow: hidden;
+    transition: var(--ios-transition);
+}
+.glass-card:hover {
+    border-color: var(--border-glass-active);
+    box-shadow: 0 40px 80px -15px var(--primary-glow);
+    transform: translateY(-4px);
+}
+
+/* Ambient Engine Glow Backgrounds */
+.card-glow-bg {
+    position: absolute; top: -60px; right: -60px; width: 200px; height: 200px;
+    filter: blur(65px); opacity: 0.18; pointer-events: none; border-radius: 50%;
+    transition: var(--ios-transition);
+}
+.glass-card:hover .card-glow-bg { opacity: 0.3; transform: scale(1.15); }
+
+.bg-p { background: radial-gradient(circle, var(--primary) 0%, transparent 70%); }
+.bg-s { background: radial-gradient(circle, var(--success) 0%, transparent 70%); }
+.bg-d { background: radial-gradient(circle, var(--danger) 0%, transparent 70%); }
+
+.card-title-premium {
+    font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 1.75rem;
+    display: flex; align-items: center; gap: 0.6rem;
+}
+
+/* ==========================================================================
+   ### 4. SCREEN AUTH LOGIN (REFINED & SPECTACULAR EFFECT) ###
+   ========================================================================== */
+.login-wrapper {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: var(--bg-app);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 99999; padding: 1.5rem; overflow-y: auto;
+}
+.login-glow-1 { position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(99,102,241,0.22) 0%, transparent 70%); top: -5%; left: 10%; pointer-events: none; }
+.login-glow-2 { position: absolute; width: 550px; height: 550px; background: radial-gradient(circle, rgba(124,58,237,0.16) 0%, transparent 70%); bottom: -5%; right: 10%; pointer-events: none; }
+
+.login-card {
+    width: 100%; max-width: 460px;
+    padding: 4rem 2.75rem !important;
+    border-radius: 36px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.75) !important;
+}
+.brand-logo {
+    display: inline-flex; align-items: center; gap: 0.85rem;
+    font-size: 2rem; font-weight: 900; letter-spacing: -1.2px; margin-bottom: 1.5rem;
+}
+.brand-logo i { background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.login-header h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 0.6rem; letter-spacing: -0.6px; }
+.login-header p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 3rem; font-weight: 500; }
+
+.input-with-icon { position: relative; display: flex; align-items: center; width: 100%; }
+.input-with-icon i { position: absolute; left: 1.35rem; color: var(--text-muted); font-size: 1.15rem; transition: var(--ios-transition); pointer-events: none; }
+.input-with-icon input { padding-left: 3.5rem; }
+.input-with-icon input:focus + i { color: var(--primary); transform: scale(1.1); filter: drop-shadow(0 0 8px var(--primary)); }
+
+/* ==========================================================================
+   ### 5. SIDEBAR ARCHITECTURE (NATIVE APP FEEL) ###
+   ========================================================================== */
+.sidebar {
+    width: var(--sidebar-width); background: var(--bg-card);
+    backdrop-filter: blur(var(--blur-strength)); -webkit-backdrop-filter: blur(var(--blur-strength));
+    border-right: 1px solid var(--border-glass); padding: 3rem 1.5rem;
+    display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 100;
+}
+.sidebar-logo { display: flex; align-items: center; gap: 0.8rem; font-size: 1.75rem; font-weight: 900; margin-bottom: 3rem; padding-left: 0.5rem; letter-spacing: -1px; }
+.sidebar-logo i { background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+.user-profile-badge {
+    display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.35rem;
+    background: rgba(255,255,255,0.02); border-radius: 22px; margin-bottom: 3rem;
+    border: 1px solid var(--border-glass); transition: var(--ios-transition);
+}
+.user-profile-badge:hover { border-color: var(--border-glass-active); background: rgba(255,255,255,0.04); }
+
+.avatar {
+    width: 46px; height: 46px; background: var(--primary-gradient);
+    border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.15rem; font-weight: 700;
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+}
+.user-info h4 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.3px; }
+.user-info span { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.sidebar-menu { display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+.menu-item {
+    display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.35rem;
+    color: var(--text-muted); text-decoration: none; border-radius: 18px; font-weight: 700; font-size: 0.98rem; transition: var(--ios-transition);
+}
+.menu-item i { font-size: 1.25rem; }
+.menu-item:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.03); transform: translateX(8px); }
+.menu-item.active { 
+    background: var(--primary-gradient); color: #fff !important; 
+    box-shadow: 0 16px 32px -8px rgba(79,70,229,0.5); 
+}
+
+.btn-logout { background: rgba(244,63,94,0.04); border: 1px solid rgba(244,63,94,0.12); color: var(--danger); justify-content: center; padding: 1rem; border-radius: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 0.7rem; transition: var(--ios-transition); }
+.btn-logout:hover { background: var(--danger-gradient); color: white; box-shadow: 0 12px 24px rgba(244, 63, 94, 0.3); transform: translateY(-3px); }
+
+/* MAIN CONTENT SPACE */
+.main-content { flex: 1; margin-left: var(--sidebar-width); padding: 3.5rem; min-height: 100vh; position: relative; }
+.main-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3.5rem; gap: 1.5rem; }
+.header-title h1 { font-size: 2.5rem; font-weight: 900; letter-spacing: -1.2px; margin-bottom: 0.5rem; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.header-title p { color: var(--text-muted); font-size: 1.05rem; font-weight: 500; }
+
+/* ==========================================================================
+   ### 6. WORKSPACE ADVANCED GRID CONTROLLER ###
+   ========================================================================== */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3rem; }
+.dashboard-layout { display: grid; grid-template-columns: 1.75fr 1.25fr; gap: 2rem; }
+.grid-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+
+/* REFINED STATS CARD ELEMENTS */
+.amount { font-size: 2.5rem; font-weight: 900; letter-spacing: -1.5px; margin: 0.85rem 0; word-break: break-all; }
+.card-icon { width: 56px; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; background: rgba(255,255,255,0.04); }
+.card-balance .card-icon { color: var(--primary); background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.25); box-shadow: 0 8px 20px rgba(99,102,241,0.15); }
+.card-income .card-icon { color: var(--success); background: rgba(16,185,129,0.12); border: 1px solid rgba(16, 185, 129, 0.25); box-shadow: 0 8px 20px rgba(16,185,129,0.15); }
+.card-expense .card-icon { color: var(--danger); background: rgba(244,63,94,0.12); border: 1px solid rgba(244, 63, 94, 0.25); box-shadow: 0 8px 20px rgba(244,63,94,0.15); }
+.card-footer-text { font-size: 0.88rem; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+
+/* ==========================================================================
+   ### 7. LUXURY UI BUTTONS & ULTRA REFINED FORM SYSTEM ###
+   ========================================================================== */
+.btn { 
+    padding: 1rem 2rem; border-radius: 18px; border: none; font-weight: 800; 
+    cursor: pointer; display: inline-flex; align-items: center; gap: 0.7rem; 
+    font-size: 0.98rem; transition: var(--bounce-transition); text-decoration: none;
+}
+.btn-gradient { background: var(--primary-gradient); color: white; box-shadow: 0 12px 30px -6px rgba(99,102,241,0.35); }
+.btn-gradient:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 20px 40px -6px rgba(99,102,241,0.55); }
+.btn-gradient:active { transform: translateY(-1px) scale(0.98); }
+
+.btn-outline { background: rgba(255,255,255,0.01); border: 1px solid var(--border-glass); color: var(--text-main); }
+.btn-outline:hover { background: rgba(255,255,255,0.05); border-color: var(--primary); transform: translateY(-3px); }
+.btn-full { width: 100%; justify-content: center; }
+.btn-sm { padding: 0.75rem 1.5rem; font-size: 0.88rem; border-radius: 14px; }
+
+/* FILTERS TOOLBARS */
+.toolbar-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem; }
+.search-box { position: relative; display: flex; align-items: center; }
+.search-box i { position: absolute; left: 1.35rem; color: var(--text-muted); font-size: 1.1rem; }
+.search-box input { padding-left: 3.25rem; }
+
+/* MENYULAP INPUT & FORM BIASA MENJADI PREMIUM NATIVE MODERN */
+input, select, textarea { 
+    width: 100%; padding: 1rem 1.35rem; background: var(--bg-input); 
+    border: 1px solid var(--border-glass); border-radius: 18px; color: var(--text-main); 
+    font-size: 1rem; font-weight: 700; transition: var(--ios-transition); 
+}
+input::placeholder { color: var(--text-muted); opacity: 0.5; }
+input:focus, select:focus, textarea:focus { 
+    outline: none; border-color: var(--primary); 
+    box-shadow: 0 0 0 5px rgba(99,102,241,0.22); background: rgba(0,0,0,0.4); 
+}
+
+/* 📅 PERBAIKAN TOTAL ELEMEN INTERAKTIF PEMILIH TANGGAL (KALENDER) */
+input[type="date"] {
+    position: relative;
+    cursor: pointer;
+}
+/* Menghapus Desain Kaku Bawaan Browser & Menggantinya dengan Elemen Vektor Neon */
+::-webkit-calendar-picker-indicator {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236366f1' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5' /%3E%3C/svg%3E");
+    background-position: center; background-repeat: no-repeat; background-size: contain;
+    width: 22px; height: 22px; opacity: 1; cursor: pointer; transition: var(--bounce-transition);
+    padding: 2px; border-radius: 8px;
+}
+::-webkit-calendar-picker-indicator:hover { transform: scale(1.25); filter: drop-shadow(0 0 8px var(--primary)); }
+
+/* Merapikan dropdown select custom arrow */
+select { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1.35rem center; background-size: 1.15rem; padding-right: 3.5rem; }
+.light-theme select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E"); }
+
+/* ==========================================================================
+   ### 8. HIGH-END DATA TABLES & ACTION BUTTONS MECHANISM ###
+   ========================================================================== */
+.section-header-flex { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.table-responsive { overflow-x: auto; margin-top: 0.5rem; border-radius: 22px; border: 1px solid var(--border-glass); background: rgba(3, 5, 12, 0.4); }
+.custom-table { width: 100%; border-collapse: collapse; text-align: left; }
+.custom-table th, .custom-table td { padding: 1.4rem 1.75rem; border-bottom: 1px solid var(--border-glass); font-size: 0.98rem; }
+.custom-table th { color: var(--text-muted); font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1.2px; background: rgba(0, 0, 0, 0.25); }
+.custom-table tbody tr:last-child td { border-bottom: none; }
+.custom-table tbody tr { transition: var(--ios-transition); }
+.custom-table tbody tr:hover { background: rgba(255, 255, 255, 0.015); transform: scale(0.998); }
+
+/* 🗑️ MENYULAP TOMBOL UTALITAS AKSI (EDIT & TONG SAMPAH DESTRUKTIF) */
+.btn-action { 
+    background: rgba(255, 255, 255, 0.02); 
+    border: 1px solid var(--border-glass); 
+    font-size: 1.1rem; cursor: pointer; 
+    width: 40px; height: 40px; border-radius: 12px; 
+    display: inline-flex; align-items: center; justify-content: center; 
+    transition: var(--bounce-transition); margin-right: 0.35rem; 
+    color: var(--text-muted);
+}
+.btn-action:active { transform: scale(0.9); }
+
+/* Desain Premium Hover Tombol Edit (Indigo Neon) */
+.btn-action.text-primary { color: var(--primary); }
+.btn-action.text-primary:hover { 
+    background: var(--primary-gradient); 
+    color: #fff !important; 
+    border-color: transparent; 
+    transform: scale(1.18) translateY(-2px); 
+    box-shadow: 0 10px 20px var(--primary-glow); 
+}
+
+/* Desain Premium Hover Tombol Tong Sampah / Delete (Rose Glowing Red) */
+.btn-action.text-danger { color: var(--danger); }
+.btn-action.text-danger:hover { 
+    background: var(--danger-gradient); 
+    color: #fff !important; 
+    border-color: transparent; 
+    transform: scale(1.18) translateY(-2px); 
+    box-shadow: 0 10px 20px var(--danger-glow); 
+}
+
+/* ==========================================================================
+   ### 9. PROGRESS BAR TARGETS & BADGES STATUS ###
+   ========================================================================== */
+.goals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; }
+.goal-card { background: rgba(255,255,255,0.01); border: 1px solid var(--border-glass); padding: 2rem; border-radius: 22px; transition: var(--ios-transition); }
+.goal-card:hover { border-color: var(--border-glass-active); background: rgba(255,255,255,0.03); }
+.goal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+.goal-header strong { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.3px; }
+
+.progress-bar-container { background: rgba(255,255,255,0.06); height: 14px; border-radius: 10px; overflow: hidden; margin: 1.5rem 0 0.85rem 0; position: relative; }
+.progress-bar { background: var(--primary-gradient); height: 100%; border-radius: 10px; transition: width 1s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Status Badges Premium */
+.badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.85rem; border-radius: 10px; font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-success { background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.2); color: var(--success); }
+.badge-danger { background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.2); color: var(--danger); }
+
+/* ==========================================================================
+   ### 10. SMART AI MODULE & SYSTEM MODAL WINDOWS ###
+   ========================================================================== */
+.smart-stats-card { display: flex; flex-direction: column; gap: 1.5rem; }
+.smart-stat-item { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem 1.5rem; background: rgba(255,255,255,0.01); border: 1px solid var(--border-glass); border-radius: 18px; transition: var(--ios-transition); }
+.smart-stat-item:hover { background: rgba(255,255,255,0.04); border-color: rgba(99, 102, 241, 0.25); transform: translateX(6px); }
+.smart-stat-item span { font-size: 0.88rem; color: var(--text-muted); font-weight: 700; }
+.smart-stat-item strong { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.4px; }
+
+/* MODALS SYSTEM OVERLAY */
+.modal-overlay { 
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; 
+    background: rgba(3, 5, 12, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    display: none; align-items: center; justify-content: center; z-index: 10000; padding: 2rem; 
+}
+.modal-overlay.active { display: flex; }
+.modal-box { width: 100%; max-width: 550px; padding: 3rem; border-radius: 32px !important; box-shadow: 0 40px 90px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.09) !important; animation: iosPop 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.25rem; }
+.modal-header h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.6px; }
+
+.close-modal { background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: var(--text-muted); cursor: pointer; transition: var(--bounce-transition); }
+.close-modal:hover { color: var(--danger); background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.25); transform: rotate(90deg) scale(1.1); }
+
+.form-group { margin-bottom: 1.75rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.form-group label { font-size: 0.88rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; }
+
+/* REFINED CHECKBOX & RADIO TOGGLE */
+.radio-toggle { display: grid; grid-template-columns: 1fr 1fr; background: rgba(0,0,0,0.4); padding: 6px; border-radius: 18px; border: 1px solid var(--border-glass); }
+.radio-toggle input { display: none; }
+.radio-toggle label { text-align: center; padding: 0.95rem; margin: 0; cursor: pointer; border-radius: 14px; font-weight: 800; font-size: 0.98rem; color: var(--text-muted); transition: var(--ios-transition); }
+.radio-toggle input:checked + label { background: var(--primary-gradient); color: white; box-shadow: 0 6px 20px rgba(79,70,229,0.3); }
+
+.grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+/* SPA CONTROLLER */
+.app-section { display: none; }
+.active-section { display: block; animation: iosFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ==========================================================================
+   ### 11. SYSTEM NOTIFICATIONS & ANIMATIONS HUB ###
+   ========================================================================== */
+.toast-container { position: fixed; top: 35px; right: 35px; z-index: 999999; display: flex; flex-direction: column; gap: 14px; max-width: 370px; width: calc(100% - 70px); }
+.toast { background: #0c101f; border-left: 6px solid var(--primary); padding: 1.4rem 1.65rem; border-radius: 22px; box-shadow: 0 30px 60px rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; gap: 1.1rem; transform: translateX(160%); transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); color: #fff; font-weight: 700; font-size: 0.98rem; }
+.toast.show { transform: translateX(0); }
+.toast.success { border-left-color: var(--success); filter: drop-shadow(0 0 15px rgba(16,185,129,0.1)); }
+.toast.danger { border-left-color: var(--danger); filter: drop-shadow(0 0 15px rgba(244,63,94,0.1)); }
+.toast.warning { border-left-color: var(--warning); filter: drop-shadow(0 0 15px rgba(234,179,8,0.1)); }
+
+@keyframes iosFadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes iosPop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ==========================================================================
+   ### 12. ADVANCED CONTROL SETTINGS INTERFACE ###
+   ========================================================================== */
+.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 1.75rem 0; border-bottom: 1px solid var(--border-glass); gap: 1.5rem; }
+.setting-info h4 { margin-bottom: 0.4rem; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.2px; }
+.setting-info p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; font-weight: 500; }
+.divider { border: 0; height: 1px; background: var(--border-glass); margin: 1.75rem 0; }
+.warning-zone { border-bottom: none; margin-top: 2.5rem; background: rgba(244,63,94,0.01); padding: 2rem; border-radius: 26px; border: 1px dashed rgba(244,63,94,0.3); }
+.budget-input-group { display: flex; gap: 0.85rem; max-width: 300px; width: 100%; }
+
+/* LUXURY SWITCH BUTTON MECHANISM */
+.theme-switch { display: inline-block; height: 34px; position: relative; width: 60px; }
+.theme-switch input { display:none; }
+.slider { background-color: #1e293b; bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s cubic-bezier(0.16, 1, 0.3, 1); border-radius: 34px; border: 1px solid var(--border-glass); }
+.slider:before { background-color: white; bottom: 3px; content: ""; height: 26px; left: 4px; position: absolute; transition: .4s cubic-bezier(0.16, 1, 0.3, 1); width: 26px; border-radius: 50%; box-shadow: 0 4px 8px rgba(0,0,0,0.4); }
+input:checked + .slider { background: var(--primary-gradient); border-color: transparent; }
+input:checked + .slider:before { transform: translateX(24px); }
+
+/* ==========================================================================
+   ### 13. MASTER RESPONSIVE ENGINE (ULTRA BREAKPOINTS OPTIMIZATION) ###
+   ========================================================================== */
+.bottom-nav { display: none; }
+
+@media (max-width: 1200px) {
+    .main-content { padding: 2.5rem; }
+    .stats-grid { gap: 1.5rem; }
+}
+
+@media (max-width: 1100px) {
+    .dashboard-layout { grid-template-columns: 1fr; gap: 1.75rem; }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+}
+
+@media (max-width: 768px) {
+    .sidebar { display: none !important; }
+    .main-content { margin-left: 0 !important; padding: 1.5rem 1.25rem 8rem 1.25rem; }
+    
+    .main-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; margin-bottom: 2.5rem; }
+    .main-header .btn { width: 100%; justify-content: center; height: 54px; }
+    .header-title h1 { font-size: 2rem; }
+
+    .stats-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    .grid-2x2 { grid-template-columns: 1fr; gap: 1.25rem; }
+    .toolbar-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .grid-2-col { grid-template-columns: 1fr; gap: 1.25rem; }
+    
+    .glass-card { padding: 1.75rem; border-radius: 24px; }
+    .amount { font-size: 2.1rem; }
+
+    .section-header-flex { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    .export-buttons { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .export-buttons .btn { width: 100%; justify-content: center; padding: 0.9rem; font-size: 0.9rem; }
+
+    /* AKTIVASI BAR NAVIGASI BAWAH OTENTIK (ALA IOS NATIVE APP) */
+    .bottom-nav {
+        display: flex; position: fixed; bottom: 0; left: 0; right: 0;
+        background: rgba(7, 10, 22, 0.82);
+        backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+        border-top: 1px solid var(--border-glass); 
+        justify-content: space-around; 
+        padding: 0.85rem 0.5rem calc(0.85rem + env(safe-area-inset-bottom)) 0.5rem;
+        z-index: 9999;
+        box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6);
+    }
+    .bottom-item { 
+        display: flex; flex-direction: column; align-items: center; 
+        color: var(--text-muted); text-decoration: none; font-size: 0.68rem; 
+        gap: 0.4rem; font-weight: 700; width: 65px; transition: var(--ios-transition);
+    }
+    .bottom-item i { font-size: 1.35rem; transition: var(--bounce-transition); color: var(--text-muted); }
+    .bottom-item.active { color: var(--primary); }
+    .bottom-item.active i { transform: translateY(-4px) scale(1.15); color: var(--primary); filter: drop-shadow(0 0 8px var(--primary)); }
+
+    .setting-row { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    .budget-input-group { max-width: 100%; }
+    
+    .toast-container { top: 20px; right: 20px; left: 20px; width: auto; max-width: none; }
+    .toast { width: 100%; transform: translateY(-160%); }
+    .toast.show { transform: translateY(0); }
+}
+
+@media (max-width: 400px) {
+    .amount { font-size: 1.85rem; }
+    .header-title h1 { font-size: 1.65rem; }
+    .login-card { padding: 3rem 1.75rem !important; }
+}
+
+/* ==========================================================================
+   ### PREMIUM SPACIOUS & ELEGANT UI - MASTER CSS ###
+   ========================================================================== */
+:root {
+    /* Colors & Themes - Tetap, agar konsistensi terjaga */
+    --bg-app: #05070f;
+    --sidebar-width: 320px; /* Lebar sidebar ditambah untuk kenyamanan visual */
+    --spacing-base: 1.5rem; /* Base spacing yang lebih besar */
+    --ios-transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. SIDEBAR & NAVIGATION (Lebih Luas) */
+.sidebar {
+    width: var(--sidebar-width); 
+    padding: 3rem 2rem; /* Memberikan ruang napas di dalam sidebar */
+    gap: 1.5rem;
+}
+
+.sidebar-menu { 
+    gap: 1rem; /* Jarak antar menu ditingkatkan agar tidak berhimpitan */
+}
+
+.menu-item {
+    padding: 1.25rem 1.75rem; /* Padding tombol menu diperbesar */
+    gap: 1.25rem;
+}
+
+.user-profile-badge {
+    padding: 1.5rem 1.75rem; /* Badge user lebih proporsional */
+    margin-bottom: 3.5rem;
+}
+
+/* 2. MAIN CONTENT (Lebih Lapang) */
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 4rem 4rem; /* Padding konten utama diperluas */
+}
+
+.main-header {
+    margin-bottom: 4rem; /* Jarak antara header dan isi konten */
+}
+
+/* 3. GRID & CARDS (Ruang Jarak antar Card) */
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 2.5rem; /* Gap diperlebar dari 1.75rem ke 2.5rem */
+    margin-bottom: 3.5rem; 
+}
+
+.glass-card {
+    padding: 2.5rem; /* Card lebih lega */
+    border-radius: 28px; /* Sudut lebih melengkung agar modern */
+}
+
+/* 4. FORM & INPUTS (Sangat Nyaman) */
+input, select, textarea { 
+    padding: 1.2rem 1.5rem; /* Input field lebih tinggi dan nyaman */
+    border-radius: 20px; 
+    font-size: 1.05rem;
+}
+
+.form-group {
+    margin-bottom: 2rem; /* Jarak antar kolom input */
+}
+
+/* 5. TABLE UI (Data lebih mudah dibaca) */
+.custom-table th, .custom-table td { 
+    padding: 1.75rem 2rem; /* Sel tabel lebih luas */
+}
+
+.btn-action { 
+    width: 44px; /* Ikon aksi dibuat lebih besar agar mudah ditekan */
+    height: 44px; 
+    margin-right: 0.8rem; /* Jarak antar ikon aksi */
+}
+
+/* 6. MODALS & OVERLAY */
+.modal-box { 
+    padding: 3.5rem; /* Ruang dalam modal lebih lapang */
+    border-radius: 36px; 
+}
+
+/* ==========================================================================
+   ### MOBILE OPTIMIZATION (Tetap Responsif & Aman) ###
+   ========================================================================== */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 2rem 1.5rem 8rem 1.5rem;
+    }
+    
+    .stats-grid, .grid-2x2, .toolbar-grid {
+        gap: 1.5rem; /* Gap tetap aman di layar kecil */
+    }
+
+    .bottom-nav {
+        padding: 1rem 0.5rem calc(1rem + env(safe-area-inset-bottom)) 0.5rem;
+        gap: 0.5rem;
+    }
+
+    .bottom-item {
+        gap: 0.5rem; /* Navigasi HP lebih lega */
+    }
+}

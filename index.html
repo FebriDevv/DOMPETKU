@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dompetku - Premium Finance App</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- SCREEN 1: SCREEN LOGIN PREMIUM -->
+    <div id="login-screen" class="login-wrapper">
+        <div class="login-glow-1"></div>
+        <div class="login-glow-2"></div>
+        <div class="login-card glass-card animate-pop">
+            <div class="login-header">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>FinTrack<span class="text-primary">.pro</span></span>
+                </div>
+                <h2>Selamat Datang Kembali</h2>
+                <p>Silakan masuk ke akun admin keuangan Anda</p>
+            </div>
+            <form id="form-login">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="login-username" placeholder="Masukkan username admin..." required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-gradient btn-full">
+                    Masuk Sistem <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: MAIN APP LAYOUT (HIDDEN BY DEFAULT UNTIL LOGIN) -->
+    <div id="main-app-layout" class="app-container d-none">
+        
+        <!-- SIDEBAR (DESKTOP) -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Dompetku<span class="text-primary"></span></span>
+            </div>
+            <div class="user-profile-badge">
+                <div class="avatar"><i class="fa-solid fa-user-shield"></i></div>
+                <div class="user-info">
+                    <h4 id="admin-name">Febri</h4>
+                    <span>Premium Admin</span>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-target="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#" class="menu-item" data-target="transaksi"><i class="fa-solid fa-exchange-alt"></i> Transaksi</a>
+                <a href="#" class="menu-item" data-target="target"><i class="fa-solid fa-bullseye"></i> Target</a>
+                <a href="#" class="menu-item" data-target="statistik"><i class="fa-solid fa-chart-line"></i> Statistik</a>
+                <a href="#" class="menu-item" data-target="pengaturan"><i class="fa-solid fa-cog"></i> Pengaturan</a>
+            </nav>
+            <button class="btn btn-logout" id="btn-logout-sidebar">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar
+            </button>
+        </aside>
+
+        <!-- BOTTOM NAV (MOBILE) -->
+        <nav class="bottom-nav">
+            <a href="#" class="bottom-item active" data-target="dashboard"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="#" class="bottom-item" data-target="transaksi"><i class="fa-solid fa-exchange-alt"></i><span>Transaksi</span></a>
+            <a href="#" class="bottom-item" data-target="target"><i class="fa-solid fa-bullseye"></i><span>Target</span></a>
+            <a href="#" class="bottom-item" data-target="statistik"><i class="fa-solid fa-chart-line"></i><span>Statistik</span></a>
+            <a href="#" class="bottom-item" data-target="pengaturan"><i class="fa-solid fa-cog"></i><span>Setelan</span></a>
+        </nav>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            
+            <!-- HEADER -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h1 id="greeting">Halo, Febri!</h1>
+                    <p>Pantau & optimalkan perputaran uang Anda secara akurat.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-gradient" id="btn-tambah-modal">
+                        <i class="fa-solid fa-plus"></i> Transaksi Baru
+                    </button>
+                </div>
+            </header>
+
+            <!-- SECTION: DASHBOARD -->
+            <section id="sec-dashboard" class="app-section active-section">
+                <!-- Ringkasan Cards -->
+                <div class="stats-grid">
+                    <div class="glass-card card-balance">
+                        <div class="card-glow-bg bg-p"></div>
+                        <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <h3>Total Saldo</h3>
+                        <p class="amount" id="lbl-total-saldo">Rp 0</p>
+                        <span class="card-footer-text">Sisa dana bersih terkini</span>
+                    </div>
+                    <div class="glass-card card-income">
+                        <div class="card-glow-bg bg-s"></div>
+                        <div class="card-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        <h3>Total Pemasukan</h3>
+                        <p class="amount text-success" id="lbl-total-pemasukan">Rp 0</p>
+                        <span class="card-footer-text">Akumulasi Bulan ini</span>
+                    </div>
+                    <div class="glass-card card-expense">
+                        <div class="card-glow-bg bg-d"></div>
+                        <div class="card-icon"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                        <h3>Total Pengeluaran</h3>
+                        <p class="amount text-danger" id="lbl-total-pengeluaran">Rp 0</p>
+                        <span class="card-footer-text">Akumulasi Bulan ini</span>
+                    </div>
+                </div>
+
+                <!-- Dashboard Split Layout -->
+                <div class="dashboard-layout">
+                    <!-- Kiri: Grafik Mini -->
+                    <div class="layout-left">
+                        <div class="glass-card chart-card">
+                            <h3 class="card-title-premium">Proporsi Arus Kas</h3>
+                            <div class="chart-container">
+                                <canvas id="chart-dashboard"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Kanan: Statistik Pintar -->
+                    <div class="layout-right">
+                        <div class="glass-card smart-stats-card">
+                            <h3 class="card-title-premium"><i class="fa-solid fa-brain text-primary"></i> Wawasan Pintar AI</h3>
+                            <div class="smart-stat-item">
+                                <span>Pengeluaran Terbesar:</span>
+                                <strong id="stat-max-expense">-</strong>
+                            </div>
+                            <div class="smart-stat-item">
+                                <span>Kategori Paling Boros:</span>
+                                <strong id="stat-boros-category" class="text-danger">-</strong>
+                            </div>
+                            <div class="smart-stat-item">
+                                <span>Rata-rata Pengeluaran Harian:</span>
+                                <strong id="stat-avg-expense">-</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: TRANSAKSI -->
+            <section id="sec-transaksi" class="app-section">
+                <div class="glass-card">
+                    <div class="section-header-flex">
+                        <h3 class="card-title-premium">Riwayat Transaksi Ledger</h3>
+                        <div class="export-buttons">
+                            <button class="btn btn-outline btn-sm" id="btn-export-csv"><i class="fa-solid fa-file-csv"></i> Unduh CSV</button>
+                            <button class="btn btn-outline btn-sm" id="btn-print"><i class="fa-solid fa-print"></i> Cetak PDF</button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Toolbar -->
+                    <div class="toolbar-grid">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="search-trx" placeholder="Cari nama atau kategori...">
+                        </div>
+                        <select id="filter-jenis">
+                            <option value="semua">Semua Transaksi</option>
+                            <option value="pemasukan">Hanya Pemasukan</option>
+                            <option value="pengeluaran">Hanya Pengeluaran</option>
+                        </select>
+                        <input type="date" id="filter-tanggal">
+                    </div>
+
+                    <!-- Tabel -->
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Nama Transaksi</th>
+                                    <th>Kategori</th>
+                                    <th>Jenis</th>
+                                    <th>Nominal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body-trx"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: TARGET -->
+            <section id="sec-target" class="app-section">
+                <div class="glass-card">
+                    <div class="section-header-flex">
+                        <h3 class="card-title-premium">Target Keuangan & Resolusi</h3>
+                        <button class="btn btn-gradient btn-sm" id="btn-tambah-target"><i class="fa-solid fa-plus"></i> Tambah Target</button>
+                    </div>
+                    <div class="goals-grid" id="container-goals"></div>
+                </div>
+            </section>
+
+            <!-- SECTION: STATISTIK -->
+            <section id="sec-statistik" class="app-section">
+                <div class="grid-2x2">
+                    <div class="glass-card">
+                        <h3 class="card-title-premium">Alokasi Pengeluaran</h3>
+                        <div class="chart-container-large">
+                            <canvas id="chart-pie-pengeluaran"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-card">
+                        <h3 class="card-title-premium">Tren Neraca Bulanan</h3>
+                        <div class="chart-container-large">
+                            <canvas id="chart-bar-tren"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: PENGATURAN -->
+            <section id="sec-pengaturan" class="app-section">
+                <div class="glass-card settings-card">
+                    <h3 class="card-title-premium">Konfigurasi Sistem</h3>
+                    <hr class="divider">
+                    
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h4>Mode Pencahayaan</h4>
+                            <p>Beralih antara tema gelap premium dan tema terang bersih.</p>
+                        </div>
+                        <div class="theme-switch-wrapper">
+                            <label class="theme-switch" for="checkbox-theme">
+                                <input type="checkbox" id="checkbox-theme" checked />
+                                <div class="slider round"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h4>Batas Anggaran Bulanan (Budgeting)</h4>
+                            <p>Sistem otomatis memperingatkan jika pengeluaran melampaui ini.</p>
+                        </div>
+                        <div class="budget-input-group">
+                            <input type="text" id="input-budget-global" placeholder="Rp 0">
+                            <button class="btn btn-primary btn-sm" id="btn-save-budget">Terapkan</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h4>Cadangkan Basis Data Lokal</h4>
+                            <p>Ekspor semua riwayat dan konfigurasi Anda ke file `.json` terenkripsi lokal.</p>
+                        </div>
+                        <button class="btn btn-outline btn-sm" id="btn-backup-data"><i class="fa-solid fa-download"></i> Ekspor JSON</button>
+                    </div>
+
+                    <div class="setting-row warning-zone">
+                        <div class="setting-info">
+                            <h4 class="text-danger">Pembersihan Total Data Pabrik</h4>
+                            <p>Menghapus seluruh database transaksi di perangkat ini secara permanen.</p>
+                        </div>
+                        <button class="btn btn-danger btn-sm" id="btn-reset-data"><i class="fa-solid fa-trash-can"></i> Reset Database</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL: FORM TRANSAKSI -->
+    <div class="modal-overlay" id="modal-trx">
+        <div class="modal-box glass-card animate-pop">
+            <div class="modal-header">
+                <h3 id="modal-title">Transaksi Baru</h3>
+                <button class="close-modal" id="btn-close-modal">&times;</button>
+            </div>
+            <form id="form-trx">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label>Jenis Kas</label>
+                    <div class="radio-toggle">
+                        <input type="radio" id="type-pemasukan" name="trx-type" value="pemasukan" checked>
+                        <label for="type-pemasukan">Pemasukan</label>
+                        <input type="radio" id="type-pengeluaran" name="trx-type" value="pengeluaran">
+                        <label for="type-pengeluaran">Pengeluaran</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="in-nama">Nama / Deskripsi Transaksi</label>
+                    <input type="text" id="in-nama" placeholder="Contoh: Gaji Pokok Mandiri atau Makan Siang" required>
+                </div>
+                <div class="form-group">
+                    <label for="in-nominal">Nominal Dana (Rp)</label>
+                    <input type="text" id="in-nominal" placeholder="Rp 0" required>
+                </div>
+                <div class="grid-2-col">
+                    <div class="form-group">
+                        <label for="in-kategori">Kategori</label>
+                        <select id="in-kategori" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="in-tanggal">Tanggal Buku</label>
+                        <input type="date" id="in-tanggal" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="in-catatan">Keterangan Opsional</label>
+                    <textarea id="in-catatan" rows="2" placeholder="Catatan opsional..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-gradient btn-full">Simpan ke Ledger</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: FORM TARGET -->
+    <div class="modal-overlay" id="modal-target">
+        <div class="modal-box glass-card animate-pop">
+            <div class="modal-header">
+                <h3>Buat Sasaran Impian Baru</h3>
+                <button class="close-modal" id="btn-close-target">&times;</button>
+            </div>
+            <form id="form-target">
+                <div class="form-group">
+                    <label for="target-nama">Nama Target / Impian</label>
+                    <input type="text" id="target-nama" placeholder="Contoh: Beli Macbook Pro M3" required>
+                </div>
+                <div class="form-group">
+                    <label for="target-nominal">Target Anggaran Pengumpulan (Rp)</label>
+                    <input type="text" id="target-nominal" placeholder="Rp 0" required>
+                </div>
+                <button type="submit" class="btn btn-gradient btn-full">Daftarkan Impian</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
