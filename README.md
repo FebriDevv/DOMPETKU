@@ -1,4 +1,4 @@
-# 💰 FinanceKu - Personal Finance Manager
+# 💰 DompetKu - Personal Finance Manager
 
 <p align="center">
   Aplikasi manajemen keuangan pribadi modern untuk mencatat pemasukan, pengeluaran, dan mengatur keuangan dengan mudah.
@@ -8,7 +8,7 @@
 
 ## 📌 Tentang Project
 
-**FinanceKu** adalah aplikasi web sederhana berbasis **HTML, CSS, dan JavaScript** yang dibuat untuk membantu pengguna mengelola keuangan pribadi.
+**DompetKu** adalah aplikasi web sederhana berbasis **HTML, CSS, dan JavaScript** yang dibuat untuk membantu pengguna mengelola keuangan pribadi.
 
 Dengan aplikasi ini pengguna dapat mencatat transaksi harian, melihat statistik keuangan, membuat target tabungan, dan memantau kondisi keuangan secara lebih teratur.
 
